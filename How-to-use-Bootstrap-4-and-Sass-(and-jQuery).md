@@ -3,13 +3,13 @@
 3. npm install bootstrap@4.0.0-alpha.2 --save
 4. npm install css-loader node-sass resolve-url-loader sass-loader style-loader url-loader --save-dev
 5. Added autoprefixer to **web.config.js** (to use with postcss - optional):
-```
+```typescript
     const autoprefixer = require('autoprefixer');
 
     postcss: [autoprefixer],  // this is inside module.exports object
 ```
 6. Add loaders to **webpack.config.js**:
-```
+```typescript
         { test: /\.scss$/, loaders: ['style', 'css', 'postcss', 'sass'] },
         { test: /\.(woff2?|ttf|eot|svg)$/, loader: 'url?limit=10000' },
         // Bootstrap 4
@@ -17,7 +17,7 @@
 
 ```
 7. Add jQuery plugin to **webpack.config.js** (to plugins array):
-```
+```typescript
         new ProvidePlugin({
             jQuery: 'jquery',
             $: 'jquery',
@@ -25,14 +25,14 @@
         })
 ```
 8. Add to the end of **vendor.ts**:
-```
+```typescript
     import 'jquery';
     import 'bootstrap-loader';
 ```
 9. Add some Bootstrap markup to your home.html to see that it works
 
 Resulting webpack.config.js:
-```
+```typescript
 // @AngularClass
 
 /*

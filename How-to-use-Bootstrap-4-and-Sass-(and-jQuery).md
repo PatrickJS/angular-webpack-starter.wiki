@@ -1,7 +1,8 @@
-1. npm install bootstrap-loader --save
-2. npm install jquery --save
-3. npm install bootstrap@4.0.0-alpha.2 --save
-4. npm install css-loader node-sass resolve-url-loader sass-loader style-loader url-loader --save-dev
+1. npm install css-loader node-sass resolve-url-loader sass-loader style-loader url-loader bootstrap-sass --save-dev
+2. npm install bootstrap-loader --save
+3. npm install jquery --save
+4. npm install bootstrap@4.0.0-alpha.2 --save
+
 5. Added autoprefixer to **web.config.js** (to use with postcss - optional):
 ```typescript
     const autoprefixer = require('autoprefixer');

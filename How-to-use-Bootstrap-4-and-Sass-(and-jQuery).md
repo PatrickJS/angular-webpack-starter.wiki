@@ -3,7 +3,7 @@
 3. npm install jquery --save
 4. npm install bootstrap@4.0.0-alpha.2 --save
 
-5. Added autoprefixer to **web.config.js** (to use with postcss - optional):
+5. Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
 ```typescript
     const autoprefixer = require('autoprefixer');
 
@@ -32,7 +32,7 @@
 ```
 9. Add some Bootstrap markup to your home.html to see that it works
 
-Resulting webpack.config.js:
+Resulting webpack.config.js (make same changes to webpack.prod.config.js for production build):
 ```typescript
 // @AngularClass
 

@@ -25,7 +25,7 @@
             jquery: 'jquery'
         })
 ```
-8. Add to the end of **vendor.ts**:
+8. Add to the beginning of **main.ts**:
 ```typescript
     import 'jquery';
     import 'bootstrap-loader';

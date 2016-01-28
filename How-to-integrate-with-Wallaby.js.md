@@ -2,7 +2,7 @@
 
 Run this first:
 
-* npm install wallaby-webpack --save-dev  
+* `npm install wallaby-webpack --save-dev`
 
 ```es6
 var wallabyWebpack = require('wallaby-webpack');

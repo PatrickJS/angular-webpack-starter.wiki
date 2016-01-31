@@ -30,4 +30,4 @@ Now you can process YAML structure using template variables. [AngularPages Story
 {{yourComponent.modelPropertyRequireYaml.yamlProperty}}
 ```
 
-YAML is processes by the loader as JSON objects available as extended properties to component property requiring the YAML file. This way you can include multiple YAML files using same component, and render multiple static pages.
+YAML is processed by the loader as a JSON object, available as extended properties to component property requiring the YAML file. This way you can include multiple YAML files using same component, and render multiple static pages.

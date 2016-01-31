@@ -14,6 +14,12 @@ Add YAML loader in webpack configs (dev, prod, test). [Webpack YAML loader](http
 
 Optionally you can also add the ```.yml``` extension to resolve extensions list so you don't need to include the extension when requiring the YAML file. [YAML resolve extension](https://github.com/manavsehgal/AngularPages/blob/master/webpack.config.js#L48).
 
+Next you can require the YAML file in your code or model. [AngularPages Story Mock Requires YAML Files](https://github.com/manavsehgal/AngularPages/blob/master/src/app/story/story.mock.ts).
+
+```
+require('./my-yaml-file')
+```
+
 Now you can process YAML structure using template variables. [AngularPages Story Component Template](https://github.com/manavsehgal/AngularPages/blob/master/src/app/story/story.html).
 
 ```

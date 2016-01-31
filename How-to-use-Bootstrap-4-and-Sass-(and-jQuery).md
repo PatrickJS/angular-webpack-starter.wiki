@@ -19,6 +19,8 @@
 ```
 7. Add jQuery plugin to **webpack.config.js** (to plugins array):
 ```typescript
+        // var ProvidePlugin = require('webpack/lib/ProvidePlugin');
+        // require the plugin
         new ProvidePlugin({
             jQuery: 'jquery',
             $: 'jquery',

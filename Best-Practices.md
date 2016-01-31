@@ -1,6 +1,6 @@
 # Best Practices
 
-## Starter Deviations (SD) from Angular.io Naming Conventions
+## Starter Deviations (SD) from Angular.io Tutorial
 
 [SD1](#sd1) Component files and names do not add "Component" suffix. *Why:* Smaller file names for style, template, component files.
 

@@ -1,3 +1,6 @@
+`npm install sass-loader --save-dev`
+
+
 ```js
 {
   test: /\.scss$/,

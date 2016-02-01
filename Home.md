@@ -1,5 +1,7 @@
 Welcome to the angular2-webpack-starter wiki!
 
+[How to include or create custom type definitions](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-include-or-create-custom-type-definitions)
+
 [How to use Bootstrap 4 and Sass (and jQuery)](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-use-Bootstrap-4-and-Sass-(and-jQuery))  
 
 [How to integrate with Wallaby.js](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-integrate-with-Wallaby.js)  

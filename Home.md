@@ -8,6 +8,8 @@ Welcome to the angular2-webpack-starter wiki!
 
 [How to include jQuery](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-include-jQuery)
 
+[How do I async load a component with AsyncRoute](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-do-I-async-load-a-component-with-AsyncRoute)  
+
 [YAML integration](https://github.com/AngularClass/angular2-webpack-starter/wiki/YAML-Integration)
 
 [Best Practices](https://github.com/AngularClass/angular2-webpack-starter/wiki/Best-Practices)

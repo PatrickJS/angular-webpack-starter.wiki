@@ -1,5 +1,5 @@
-`npm install jquery --save-dev`
-`typings install jquery --save --ambient`
+`npm install jquery --save-dev`  
+`typings install jquery --save --ambient`  
 
 
 ```es6

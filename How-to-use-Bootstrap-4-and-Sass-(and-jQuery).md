@@ -83,7 +83,7 @@ module.exports = {
 
     resolve: {
         // ensure loader extensions match
-        extensions: ['', '.ts', '.js', '.json', '.css', '.html']
+        extensions: ['', '.ts', '.js', '.json', '.css', '.scss', '.html'] // <-- include .scss
     },
 
     module: {
@@ -108,7 +108,9 @@ module.exports = {
             // if you add a loader include the resolve file extension above
 
             { test: /\.scss$/, loaders: ['style', 'css', 'postcss', 'sass'] },
+
             { test: /\.(woff2?|ttf|eot|svg)$/, loader: 'url?limit=10000' },
+
             // Bootstrap 4
             { test: /bootstrap\/dist\/js\/umd\//, loader: 'imports?jQuery=jquery' }
         ]
@@ -131,6 +133,7 @@ module.exports = {
                 'NODE_ENV': JSON.stringify(metadata.ENV)
             }
         }),
+        // jQuery
         new ProvidePlugin({
             jQuery: 'jquery',
             $: 'jquery',

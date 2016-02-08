@@ -17,3 +17,5 @@ Welcome to the angular2-webpack-starter wiki!
 [YAML integration](https://github.com/AngularClass/angular2-webpack-starter/wiki/YAML-Integration)
 
 [Best Practices](https://github.com/AngularClass/angular2-webpack-starter/wiki/Best-Practices)
+
+Need a How-To written? Open an issue https://github.com/AngularClass/angular2-webpack-starter/issues/new so I can include it

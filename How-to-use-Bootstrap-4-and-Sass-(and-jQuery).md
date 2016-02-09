@@ -169,3 +169,19 @@ function rootNode(args) {
     return root.apply(path, ['node_modules'].concat(args));
 }
 ```
+
+If you want to change Bootstrap's sass variable and use in your project, do the following:
+* webpack config:
+```
+{ test: /.scss$/, loaders: ['raw-loader','sass-loader'] },
+```
+
+* component:
+```
+ styles: [require('./component.scss')],
+```
+
+* .scss file:
+```
+@import "./node_modules/bootstrap-sass/assets/stylesheets/bootstrap/variables";
+```

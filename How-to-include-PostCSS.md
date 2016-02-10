@@ -19,7 +19,7 @@ export class TestComponent {
 
 The [raw-loader](https://github.com/webpack/raw-loader) solves this by interpreting the styles required as a string. We can now safely pass styles from the `css-loader` or `scss-loader` into the raw loader, and it will spit out a string that we can give to the component's styles array.
 
-### So what about PostCSS
+### So what about PostCSS?
 
 The [postCSS-loader](https://github.com/postcss/postcss-loader) is quite a bit different. When passing results from it to the [raw-loader](https://github.com/webpack/raw-loader) you end up with a string like this:
 ```

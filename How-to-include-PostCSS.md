@@ -4,7 +4,7 @@ We want to be able to use any and all PostCSS plugins to process our styles and 
 
 It's been mentioned in the [including SCSS](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-include-SCSS-in-components) wiki article that you need to use the [raw-loader](https://github.com/webpack/raw-loader). The reason for that is, when Webpack requires styles the [css-loader](https://github.com/webpack/css-loader) or [sass-loader](https://github.com/jtangelder/sass-loader) will return a Javascript object that is meant to be parsed by something like the [style-loader](https://github.com/webpack/style-loader). However, this is not ideal when using Angular2 as it's become a very popular pattern to scope your styles with view encapsulation using syntax like this:
 
-```
+```javascript
 @Component({
   selector: 'test-component',
   template: require('./template.html'),

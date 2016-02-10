@@ -67,3 +67,11 @@ module.exports = {
 ### Success
 
 We can now include postCSS into our project and still keep the great scoping that Angular 2 provides.
+
+as a breif aside, make sure you're using the `:host` selector in your css files. Otherwise the scoping could break. 
+
+```css
+:host { //<-- Targets component.
+  color: red;
+}
+``` 

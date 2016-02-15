@@ -1,15 +1,16 @@
-1. `npm install css-loader node-sass resolve-url-loader sass-loader style-loader url-loader bootstrap-sass --save-dev`
+1. `npm install css-loader node-sass resolve-url-loader sass-loader style-loader url-loader --save-dev`
 2. `npm install bootstrap-loader --save`
 3. `npm install jquery --save`
 4. `npm install bootstrap@4.0.0-alpha.2 --save`
-
-5. Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
+5. `npm install tether --save`
+6. Add this [.bootstraprc](https://github.com/shakacode/bootstrap-loader/blob/master/.bootstraprc-4-default) to your project (to the root)
+6. Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
 ```typescript
     const autoprefixer = require('autoprefixer');
 
     postcss: [autoprefixer],  // this is inside module.exports object
 ```
-6. Add loaders to **webpack.config.js**:
+7. Add loaders to **webpack.config.js**:
 ```typescript
         { test: /\.scss$/, loaders: ['style', 'css', 'postcss', 'sass'] },
         { test: /\.(woff2?|ttf|eot|svg)$/, loader: 'url?limit=10000' },
@@ -17,22 +18,24 @@
         { test: /bootstrap\/dist\/js\/umd\//, loader: 'imports?jQuery=jquery' }
 
 ```
-7. Add jQuery plugin to **webpack.config.js** (to plugins array):
+8. Add jQuery plugin to **webpack.config.js** (to plugins array):
 ```typescript
         // var ProvidePlugin = require('webpack/lib/ProvidePlugin');
         // require the plugin
         new ProvidePlugin({
             jQuery: 'jquery',
             $: 'jquery',
-            jquery: 'jquery'
+            jquery: 'jquery',
+            "Tether": 'tether',
+            "window.Tether": "tether"
         })
 ```
-8. Add to the beginning of **main.ts**:
+9. Add to the beginning of **main.ts**:
 ```typescript
     import 'jquery';
     import 'bootstrap-loader';
 ```
-9. Add some Bootstrap markup to your home.html to see that it works
+10. Add some Bootstrap markup to your home.html to see that it works
 
 Resulting webpack.config.js (make same changes to webpack.prod.config.js for production build):
 ```typescript
@@ -133,11 +136,13 @@ module.exports = {
                 'NODE_ENV': JSON.stringify(metadata.ENV)
             }
         }),
-        // jQuery
+        // jQuery, Tether
         new ProvidePlugin({
             jQuery: 'jquery',
             $: 'jquery',
-            jquery: 'jquery'
+            jquery: 'jquery',
+            "Tether": 'tether',
+            "window.Tether": "tether"
         })
     ],
 

@@ -46,7 +46,7 @@ npm install --save-dev postcss-loader css-loader to-string-loader postcss-cssnex
 ```javascript
 [
     //...
-    { test: /\.css$/,   loader: 'raw-loader!css-loader!postcss-loader'},
+    { test: /\.css$/,   loader: 'to-string!css-loader!postcss-loader'},
     //...
 ]
 

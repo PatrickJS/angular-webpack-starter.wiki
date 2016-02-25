@@ -188,5 +188,5 @@ If you want to change Bootstrap's sass variable and use in your project, do the 
 
 * .scss file:
 ```
-@import "./node_modules/bootstrap-sass/assets/stylesheets/bootstrap/variables";
+@import "./node_modules/bootstrap/scss/variables";
 ```

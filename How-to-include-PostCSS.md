@@ -64,6 +64,23 @@ module.exports = {
 }
 ```
 
+### (optional) Use with SASS / SCSS
+
+Using this together with SASS and sass-loader is simple. Just put the sass-loader before the execution of the `sass-loader`:
+
+```javascript
+[
+    //...
+    {
+      test: /\.scss$/,
+      exclude: /node_modules/,
+      loader: 'to-string!css-loader!postcss-loader!sass-loader'
+    },
+    //...
+]
+
+```
+
 ### Success
 
 We can now include postCSS into our project and still keep the great scoping that Angular 2 provides.

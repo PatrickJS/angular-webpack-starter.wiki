@@ -66,7 +66,7 @@ module.exports = {
 
 ### (optional) Use with SASS / SCSS
 
-Using this together with SASS and sass-loader is simple. Just put the sass-loader before the execution of the `sass-loader`:
+Using this together with SASS and sass-loader is simple. Just put the `sass-loader` before the execution of the `postcss-loader`:
 
 ```javascript
 [

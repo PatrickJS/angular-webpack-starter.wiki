@@ -1,0 +1,1 @@
+How to DRY up your webpack config

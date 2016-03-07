@@ -72,7 +72,7 @@ module.exports = {
     debug: true,
 
     entry: {
-        'vendor': './src/vendor.ts',
+        'polyfills': './src/polyfills.ts',
         'main': './src/main.ts' // our angular app
     },
 

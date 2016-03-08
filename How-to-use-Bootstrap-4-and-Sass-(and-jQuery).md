@@ -1,9 +1,9 @@
 1. `npm install css-loader node-sass resolve-url-loader sass-loader style-loader url-loader --save-dev`
-2. `npm install bootstrap-loader --save`
+2. `npm install bootstrap-loader@1.0.8 --save`
 3. `npm install jquery --save`
 4. `npm install bootstrap@4.0.0-alpha.2 --save`
 5. `npm install tether --save`
-6. Add this [.bootstraprc](https://github.com/shakacode/bootstrap-loader/blob/master/.bootstraprc-4-default) to your project (to the root)
+6. Add this [.bootstraprc](https://github.com/shakacode/bootstrap-loader/blob/v1.0.8/.bootstraprc-4-default) to your project (to the root)
 6. Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
 ```typescript
     const autoprefixer = require('autoprefixer');

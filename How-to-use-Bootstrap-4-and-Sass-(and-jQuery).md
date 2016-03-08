@@ -55,9 +55,9 @@ var ENV = process.env.ENV = process.env.NODE_ENV = 'development';
 const autoprefixer = require('autoprefixer');
 
 var metadata = {
-    title: 'IlgGallery UI',
+    title: 'Angular2 Webpack Starter',
     baseUrl: '/',
-    host: '192.168.1.2',
+    host: 'localhost',
     port: 3000,
     ENV: ENV
 };
@@ -106,7 +106,7 @@ module.exports = {
             { test: /\.css$/, loader: 'raw-loader' },
 
             // support for .html as raw text
-            { test: /\.html$/, loader: 'raw-loader' },
+            { test: /\.html$/, loader: 'raw-loader', exclude: [ root('src/index.html') ] },
 
             // if you add a loader include the resolve file extension above
 
@@ -128,7 +128,7 @@ module.exports = {
         // static assets
         new CopyWebpackPlugin([{ from: 'src/assets', to: 'assets' }]),
         // generating html
-        new HtmlWebpackPlugin({ template: 'src/index.html', inject: false }),
+        new HtmlWebpackPlugin({ template: 'src/index.html' }),
         // replace
         new DefinePlugin({
             'process.env': {
@@ -173,6 +173,7 @@ function rootNode(args) {
     args = Array.prototype.slice.call(arguments, 0);
     return root.apply(path, ['node_modules'].concat(args));
 }
+
 ```
 
 If you want to change Bootstrap's sass variable and use in your project, do the following:

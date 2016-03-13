@@ -33,7 +33,7 @@ declare const feathers;
 export default class MyService extends ApiService {
   public item$: Observable<MyModel[]>;
   private feathersService: any;
-  private itemObserver: any;
+  private itemsObserver: any;
   private dataStore: {
     items: MyModel[]
   };

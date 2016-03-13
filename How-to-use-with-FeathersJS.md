@@ -1,6 +1,6 @@
 [FeathersJS](http://feathersjs.com) exposes its backend services as a REST API or as a websocket API. To consume the exposed websockets from our Angular2 app, it makes sense to create Angular services to abstract the respective Feathers services in a way that makes it easy for our components to consume them. First we create a base service to inherit from which contains the basic properties of a backend service as a `class`:
 
-```
+```javascript
 // common/services/api.ts
 import {Injectable} from 'angular2/core';
 

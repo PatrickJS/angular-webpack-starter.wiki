@@ -102,8 +102,7 @@ Now you might ask, where we get the two variables which are declared above (`io`
 ```javascript
 new ProvidePlugin({
   io: 'socket.io-client',
-  feathers: 'feathers-client',
-  d3: 'd3'
+  feathers: 'feathers-client'
 })
 ```
 If you aren't importing the `ProvidePlugin` for the respective file yet, you'll have to do so by adding `var ProvidePlugin = require('webpack/lib/ProvidePlugin');` to the top of that file.

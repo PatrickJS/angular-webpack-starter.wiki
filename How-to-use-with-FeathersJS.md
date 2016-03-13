@@ -6,7 +6,7 @@ import {Injectable} from 'angular2/core';
 
 @Injectable()
 export default class APIService {
-  private _url: string = 'https://your-apis-base-url.com';
+  private _url: string = 'https://your-api-base-url.com';
 
   get url(): string {
     return this._url;

@@ -19,7 +19,7 @@ Then we create the actual service which connects to the FeathersJS backend and e
 
 ```javascript
 // my-module/services/my-service.ts
-import {Injectable, Inject} from 'angular2/core';
+import {Injectable} from 'angular2/core';
 import {Observable} from 'rxjs';
 
 import MyModel from '../models/my-model';

@@ -15,7 +15,7 @@ export default class APIService {
 }
 ```
 
-Then we create the actual service which connects to the FeathersJS backend and esposes it as a service in Angular. It inherits from the base service we've created above. The FeathersJS service is exposed as an `rxjs` `Obersvable` which components can then subscribe to:
+Then we create the actual service which connects to the FeathersJS backend and exposes it as a service in Angular. It inherits from the base service we've created above. The FeathersJS service is exposed as an `rxjs` `Obersvable` which components can then subscribe to:
 
 ```javascript
 // my-module/services/my-service.ts

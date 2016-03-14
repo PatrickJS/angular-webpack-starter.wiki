@@ -97,7 +97,7 @@ export default class MyService extends ApiService {
 }
 ```
 
-Now you might ask, where we get the two variables which are declared above (`io` and `feathers`). These are injected via the respective libaries. To do so, we need to add them to our `webpack` setup by running `npm install --save socket.io-client feathers-client`. Then we add them to the `plugins` section of our `webpack.*.config.js` files like so:
+Now you might ask, where we get the two variables which are declared above (`io` and `feathers`). These are injected via the respective libraries. To do so, we need to add them to our `webpack` setup by running `npm install --save socket.io-client feathers-client`. Then we add them to the `plugins` section of our `webpack.*.config.js` files like so:
 
 ```javascript
 new ProvidePlugin({

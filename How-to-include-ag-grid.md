@@ -32,17 +32,14 @@ You can either include the CSS as imports in your main CSS file, or for prototyp
 
 Now you are ready to use ng-grid in your app. Here's some sample code:
 
-    export class projectsList implements OnActivate {
+    export class userList implements OnActivate {
         private gridOptions: GridOptions;
         private showGrid: boolean;
         private rowCount: string;
         private columnDefs: any[];
         private listData = [];
     
-    constructor(
-        public fourcast: fourcastService,
-        private _router: Router,
-        params: RouteParams)
+    constructor()
         {
           this.gridOptions = <GridOptions>{};
           this.createColumnDefs();

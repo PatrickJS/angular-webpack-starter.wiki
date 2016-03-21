@@ -1,4 +1,4 @@
-`npm install sass-loader --save-dev`
+`npm install node-sass sass-loader --save-dev`
 
 
 ```js

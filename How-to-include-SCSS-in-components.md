@@ -21,7 +21,7 @@ import {ViewEncapsulation} from 'angular2/core';
 @Component({
   selector: 'app',
   styles: [
-    require('bootstrap.scss')
+    require('./bootstrap.scss')
   ],
   encapsulation: ViewEncapsulation.None,
   template: ``

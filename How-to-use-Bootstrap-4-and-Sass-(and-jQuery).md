@@ -187,7 +187,7 @@ If you want to change Bootstrap's sass variable and use in your project, do the 
  styles: [require('./component.scss')],
 ```
 
-* .scss file:
+* .bootstraprc file:
 ```
-@import "./node_modules/bootstrap/scss/variables";
+preBootstrapCustomizations: ./path/to/your/custom/variables.scss
 ```

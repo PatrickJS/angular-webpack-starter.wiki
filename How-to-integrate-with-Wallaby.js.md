@@ -54,3 +54,5 @@ module.exports = function (w) {
   };
 };
 ```
+
+please also see https://github.com/AngularClass/angular2-webpack-starter/issues/242

@@ -10,7 +10,7 @@
 
     postcss: [autoprefixer],  // this is inside module.exports object
 ```
-7. Add loaders to **webpack.config.js**:
+7. Add loaders to **webpack.common.js**:
 ```typescript
         { test: /\.scss$/, loaders: ['style', 'css', 'postcss', 'sass'] },
         { test: /\.(woff2?|ttf|eot|svg)$/, loader: 'url?limit=10000' },
@@ -18,7 +18,16 @@
         { test: /bootstrap\/dist\/js\/umd\//, loader: 'imports?jQuery=jquery' }
 
 ```
-8. Add jQuery plugin to **webpack.config.js** (to plugins array):
+8. Add jQuery plugin to **webpack.common.js** (to plugins array):
+At the top with the others 
+```typescript
+/*
+ * Webpack Plugins
+ */
+...
+const ProvidePlugin = require('webpack/lib/ProvidePlugin'); 
+```
+
 ```typescript
         // var ProvidePlugin = require('webpack/lib/ProvidePlugin');
         // require the plugin
@@ -30,7 +39,7 @@
             "window.Tether": "tether"
         })
 ```
-9. Add to the beginning of **main.ts**:
+9. Add to the **vendor.ts**:
 ```typescript
     import 'jquery';
     import 'bootstrap-loader';

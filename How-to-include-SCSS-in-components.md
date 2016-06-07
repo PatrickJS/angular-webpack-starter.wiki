@@ -1,6 +1,7 @@
+Command line inside project folder where your existing package.json is:
 `npm install node-sass sass-loader --save-dev`
 
-
+In webpack.common.js, search for "loaders:" and add this object to the end of the loaders array (don't forget to add a comma to the end of the previous object):
 ```js
 {
   test: /\.scss$/,
@@ -14,7 +15,7 @@ Then in your component:
   styles: [ require('./filename.scss') ],
 })
 ```
-if you want global css support then on the top level component remove encapsulation and include the scss
+If you want global CSS support then on the top level component (likely app.component.ts) remove encapsulation and include the SCSS:
 ```typescript
 import {ViewEncapsulation} from 'angular2/core';
 

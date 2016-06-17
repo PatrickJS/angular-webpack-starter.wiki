@@ -1,4 +1,4 @@
-` wallaby.js`
+create a new file in root directory as ` wallaby.js`
 
 Run this first:
 

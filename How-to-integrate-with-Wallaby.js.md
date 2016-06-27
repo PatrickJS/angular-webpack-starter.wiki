@@ -4,6 +4,7 @@ Run this first:
 
 * `npm install wallaby-webpack --save-dev`
 * `npm install null-loader --save-dev`
+* `npm install phantomjs-prebuilt --save-dev` (I'm unsure is this is required but doesn't seem to break anything)
 
 Create `config/karma-require.js` and add the following block.
 ```es6

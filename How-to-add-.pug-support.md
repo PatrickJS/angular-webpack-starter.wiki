@@ -1,10 +1,10 @@
-`npm install pug-loader`  
+`npm install pug pug-html-loader`  
 
 ```js
 module.exports = {
   module: {
     loaders: [
-      { test: /\.pug$/, loader: 'pug-loader' }
+      { test: /\.pug$/, loader: 'pug-html-loader' }
     ]
   }
 }

@@ -8,11 +8,14 @@ Two main webpack config files can be used for this goal:
 * angular2-webpack-starter/config/webpack.dev.js
 
 
-In those files the  is a section Webpack Constants that can be used to declare the env`s constants. In this exable we will declare process.env.API_URL to be used inside ou Angular2 app code. To follow the convention in place, we will add this cons declaration to METADATA as well.
+In those files the  is a section Webpack Constants that can be used to declare the env`s constants. In this example we will declare process.env.API_URL (and the short form API_URL) to be used inside ou Angular2 app code. To follow the convention in place, we will add this cons declaration to METADATA as well.
 
 Thus our webpack.dev.js will look like:
+
 **angular2-webpack-starter/config/webpack.dev.js**
+
 `
+
 /**
  * Webpack Constants
  */
@@ -25,7 +28,8 @@ const METADATA = webpackMerge(commonConfig.metadata, {
   port: 8080,
   ENV: ENV,
   HMR: HMR
-});`
+});
+`
 
 Bottom in the plugin section, add the new entry in the list:
 `
@@ -52,12 +56,16 @@ plugins: [
         'API_URL' : JSON.stringify(METADATA.API_URL),
       }
     }),
-  ],`
+  ],
 
-If one only desire to access the variable in the form of process.env.API_URL inside Argular2 app, this would be enough. If desired to use the shorter form API_URL, just follow the NOTE and go edit the custom-typings.d.ts in angular2-webpack-starter/src
+`
+
+If you want to access the variable only in the form of process.env.API_URL inside Argular2 app, this would be enough. If you want to use the shorter form **API_URL**, just follow the NOTE and go edit the custom-typings.d.ts in angular2-webpack-starter/src
 
 **angular2-webpack-starter/src/custom-typings.d.ts snippet**
+
 `
+
 // Extra variables that live on Global that will be replaced by webpack DefinePlugin
 declare var ENV: string;
 declare var HMR: boolean;
@@ -68,8 +76,10 @@ interface GlobalEnvironment {
   HMR;
   API_URL;
 }
+
 `
 In a service provider inside your app, just use your new global variable coming from your webpack config file:
+
 `
 
 @Injectable()
@@ -80,5 +90,7 @@ export class DaoService {
     constructor (private http: Http) {}
 ...
   `
+
+Follow similar steps to update your webpack.prod.js file and use the production ip or domain name.
 
 This wiki was originally created by [Roy Bao](https://github.com/rbao) as a response to the [issue 386](https://github.com/AngularClass/angular2-webpack-starter/issues/386).

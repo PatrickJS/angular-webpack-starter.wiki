@@ -1,7 +1,7 @@
 Make sure all your components are including their stylesheets using require as such:
 
     @Component
-    styles: [require(./app.ts)]
+    styles: [require(./app.css)]
 
 Note that component's styleUrl will not work as it expects a URI.
 

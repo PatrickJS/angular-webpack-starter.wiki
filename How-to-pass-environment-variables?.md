@@ -32,7 +32,7 @@ const METADATA = webpackMerge(commonConfig.metadata, {
 
 
 Bottom in the plugin section, add the new entry in the list:
-`
+```
 plugins: [
 
     /**
@@ -58,13 +58,13 @@ plugins: [
     }),
   ],
 
-`
+```
 
 If you want to access the variable only in the form of process.env.API_URL inside Argular2 app, this would be enough. If you want to use the shorter form **API_URL**, just follow the NOTE and go edit the custom-typings.d.ts in angular2-webpack-starter/src
 
 **angular2-webpack-starter/src/custom-typings.d.ts snippet**
 
-`
+```
 
 // Extra variables that live on Global that will be replaced by webpack DefinePlugin
 declare var ENV: string;
@@ -77,10 +77,10 @@ interface GlobalEnvironment {
   API_URL;
 }
 
-`
+```
 In a service provider inside your app, just use your new global variable coming from your webpack config file:
 
-`
+```
 
 @Injectable()
 export class DaoService {
@@ -89,7 +89,7 @@ export class DaoService {
     private _service2Url = 'http://' + API_URL + ':3000/api/service2';  // URL to web api
     constructor (private http: Http) {}
 ...
-  `
+  ```
 
 Follow similar steps to update your webpack.prod.js file and use the production ip or domain name.
 

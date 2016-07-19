@@ -1,4 +1,4 @@
-It is good practice to app`s config from our source code. Some motivation can be found in the [12 Factor App](http://12factor.net/config)
+It is good practice to keep app`s config out of our source code. Some motivation can be found in the [12 Factor App](http://12factor.net/config)
 
 Since we have webpack config files, why not use them to set our app`s config parameters that will be used in our Angular2 code as well?
 
@@ -12,7 +12,8 @@ In those files the  is a section Webpack Constants that can be used to declare t
 
 Thus our webpack.dev.js will look like:
 **angular2-webpack-starter/config/webpack.dev.js**
-`/**
+`
+/**
  * Webpack Constants
  */
 const ENV = process.env.ENV = process.env.NODE_ENV = 'development';
@@ -27,7 +28,8 @@ const METADATA = webpackMerge(commonConfig.metadata, {
 });`
 
 Bottom in the plugin section, add the new entry in the list:
-`plugins: [
+`
+plugins: [
 
     /**
      * Plugin: DefinePlugin
@@ -55,7 +57,8 @@ Bottom in the plugin section, add the new entry in the list:
 If one only desire to access the variable in the form of process.env.API_URL inside Argular2 app, this would be enough. If desired to use the shorter form API_URL, just follow the NOTE and go edit the custom-typings.d.ts in angular2-webpack-starter/src
 
 **angular2-webpack-starter/src/custom-typings.d.ts snippet**
-`// Extra variables that live on Global that will be replaced by webpack DefinePlugin
+`
+// Extra variables that live on Global that will be replaced by webpack DefinePlugin
 declare var ENV: string;
 declare var HMR: boolean;
 declare var API_URL: string;
@@ -67,7 +70,9 @@ interface GlobalEnvironment {
 }
 `
 In a service provider inside your app, just use your new global variable coming from your webpack config file:
-`@Injectable()
+`
+
+@Injectable()
 export class DaoService {
     
     private _service1Url = 'http://' + process.env.API_URL + ':3000/api/service1';  // URL to web api

@@ -31,6 +31,7 @@ const METADATA = webpackMerge(commonConfig.metadata, {
 });
 `
 
+
 Bottom in the plugin section, add the new entry in the list:
 `
 plugins: [

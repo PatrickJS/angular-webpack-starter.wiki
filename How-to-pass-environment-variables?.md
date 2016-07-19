@@ -14,8 +14,7 @@ Thus our webpack.dev.js will look like:
 
 **angular2-webpack-starter/config/webpack.dev.js**
 
-`
-
+```
 /**
  * Webpack Constants
  */
@@ -29,7 +28,7 @@ const METADATA = webpackMerge(commonConfig.metadata, {
   ENV: ENV,
   HMR: HMR
 });
-`
+```
 
 
 Bottom in the plugin section, add the new entry in the list:

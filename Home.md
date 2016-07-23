@@ -7,6 +7,8 @@ https://github.com/ghillert/angular2-webpack-starter-bootstrap)
 
 [How to use Bootstrap 4 and Sass (and jQuery)](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-use-Bootstrap-4-and-Sass-(and-jQuery))
 
+[How to use Bootstrap 3, Sass and ng2-bootstrap](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-use-Bootstrap-3-and-Sass-and-ng2-bootstrap)
+
 [How to serve with PM2](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-serve-with-PM2)
 
 [How to integrate with Wallaby.js](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-integrate-with-Wallaby.js)  

@@ -1,5 +1,5 @@
 Run
-```
+```bash
 npm install --save-dev sass-loader css-to-string-loader  resolve-url-loader file-loader url-loader node-sass
 npm install --save bootstrap-sass ng2-bootstrap
 ```
@@ -22,8 +22,8 @@ Rename `src/app/app.style.scss` to `src/app/app.style.scss` and add the followin
 ```
 
 Change file `src/app/app.component.ts` to use `.scss` instead of `.css` file:
-```
-...ts
+```ts
+...
   styleUrls: [
     './app.style.scss'
   ],

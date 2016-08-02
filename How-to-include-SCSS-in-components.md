@@ -1,5 +1,5 @@
 Command line inside project folder where your existing package.json is:
-`npm install node-sass sass-loader --save-dev`
+`npm install node-sass sass-loader raw-loader --save-dev`
 
 In webpack.common.js, search for "loaders:" and add this object to the end of the loaders array (don't forget to add a comma to the end of the previous object):
 ```js

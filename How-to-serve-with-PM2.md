@@ -21,19 +21,13 @@ To install PM2, run the following on your server:
 
 `npm install pm2 -g`
 
-##Find where you've installed `http-server`
-
-To begin serving your app through PM2, you will need to know where `http-server` is located. If you were to run `npm run server:prod` (which is located in our `package.json`) you would supply the `/dist` folder through whatever conditions you have supplied in the `webpack.prod.config.js`. A look at the `package.json` shows that `http-server` is called. In order to find out where `http-server` is located, run the following:
-
-`which http-server`
-
 ##Finally, run PM2
 
-Now that we know where `http-server` is located, we can make PM2 run it. If in the previous step your `http-server` was located at `/usr/bin/http-server`, you would run the following from your app's root folder:
+Now you can serve your application with PM2. To serve your application on port 80, enter the following:
 
-`pm2 start /usr/bin/http-server --name app -- -p 8080 -d false`
+`pm2 start http-server --name app -- dist -p 80`
 
-In this command, you should replace `/usr/bin/http-server` with the location of your `http-server`. The `--name app` indicates the name you would like to give to the process. The `--` allows for arguments to be passed to `http-server`. The `-p 8080` sets port of the process. Running this all should serve your application through port 8080 of your server.
+In this command, you are using PM2 to start an instance of the http-server where the name is `app`. Everything after the `--` is an argument passed into that http-server instance. By placing `dist` in this command, you are asking it to serve the `dist` folder. By putting `-p 80`, you are asking it to use port 80.
 
 ##Optional
 

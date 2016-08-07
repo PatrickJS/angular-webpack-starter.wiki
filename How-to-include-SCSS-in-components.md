@@ -17,7 +17,7 @@ Then in your component:
 ```
 If you want global CSS support then on the top level component (likely app.component.ts) remove encapsulation and include the SCSS:
 ```typescript
-import {ViewEncapsulation} from 'angular2/core';
+import {ViewEncapsulation} from '@angular/core';
 
 @Component({
   selector: 'app',

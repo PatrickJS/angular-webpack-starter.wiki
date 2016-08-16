@@ -16,7 +16,7 @@ Edit `config/webpack.common.js` by adding this code to the loaders section:
       { test: /\.(ttf|eot|svg)(\?v=[0-9]\.[0-9]\.[0-9])?$/, loader: "file" },
 ```
 
-Rename `src/app/app.style.scss` to `src/app/app.style.scss` and add the following line to `src/app/app.styles.scss`:
+Rename `src/app/app.style.css` to `src/app/app.style.scss` and add the following line to `src/app/app.styles.scss`:
 ```css
 @import "~bootstrap-sass/assets/stylesheets/bootstrap";
 ```

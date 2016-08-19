@@ -12,7 +12,7 @@ In webpack.common.js, search for "loaders:" and add this object to the end of th
 Then in your component:
 ```js
 @Component({
-  styles: ['./filename.scss'],
+  styleUrls: ['./filename.scss'],
 })
 ```
 If you want global CSS support then on the top level component (likely app.component.ts) remove encapsulation and include the SCSS:
@@ -21,7 +21,7 @@ import {ViewEncapsulation} from '@angular/core';
 
 @Component({
   selector: 'app',
-  styles: ['./bootstrap.scss'],
+  styleUrls: ['./bootstrap.scss'],
   encapsulation: ViewEncapsulation.None,
   template: ``
 })

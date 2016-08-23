@@ -1,1 +1,1 @@
-Read [this post](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-add-.pug-support).
+Jade now renamed into `pug`. So you need to add `pug` support. To do it read [this post](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-add-.pug-support).

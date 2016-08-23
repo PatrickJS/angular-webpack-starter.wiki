@@ -1,0 +1,1 @@
+Read [this post](https://github.com/AngularClass/angular2-webpack-starter/wiki/How-to-add-.pug-support).

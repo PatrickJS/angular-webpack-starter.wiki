@@ -135,7 +135,7 @@ export class MyComponent {
   ) {
   }
 
-  private ngOnInit() {
+  private ngOnInit(): void {
     this.subscription = this.myService.items$.subscribe((items: MyModel[]) => {
       this.items = items;
       this.ref.markForCheck();
@@ -143,7 +143,7 @@ export class MyComponent {
     this.myService.find();
   }
 
-  private ngOnDestroy() {
+  private ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
 }

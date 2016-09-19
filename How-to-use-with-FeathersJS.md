@@ -2,10 +2,10 @@
 
 ```javascript
 // common/services/api.ts
-import {Injectable} from 'angular2/core';
+import { Injectable } from 'angular2/core';
 
 @Injectable()
-export default class APIService {
+export class APIService {
   private _url: string = 'https://your-api-base-url.com';
 
   get url(): string {
@@ -19,19 +19,19 @@ Then we create the actual service which connects to the FeathersJS backend and e
 
 ```javascript
 // my-module/services/my-service.ts
-import {Injectable} from 'angular2/core';
-import {Observable} from 'rxjs';
+import { Injectable } from 'angular2/core';
+import { Observable } from 'rxjs';
 
-import MyModel from '../models/my-model';
+import { MyModel } from '../models/my-model';
 
-import ApiService from '../../common/services/api';
+import { APIService } from '../../common/services/api';
 
 declare const io;
 declare const feathers;
 
 @Injectable()
-export default class MyService extends ApiService {
-  public item$: Observable<MyModel[]>;
+export class MyService extends APIService {
+  public item$: Observable<any>;
   private feathersService: any;
   private itemsObserver: any;
   private dataStore: {
@@ -112,23 +112,21 @@ Now, our Angular service is ready. To use the `Observable` it exposes in an Angu
 ```javascript
 // my-module/components/my-component.ts
 
-import {ChangeDetectorRef, ChangeDetectionStrategy, Component, View} from 'angular2/core';
-import {Subscription} from 'rxjs';
+import { ChangeDetectorRef, ChangeDetectionStrategy, Component } from 'angular2/core';
+import { Subscription } from 'rxjs';
 
-import MyModel from './models/my-model';
+import { MyModel } from './models/my-model';
 
-import MyService from './services/my-service';
+import { MyService } from './services/my-service';
 
 @Component({
   selector: 'my-component',
   providers: [MyService],
-  changeDetection: ChangeDetectionStrategy.OnPush
-})
-@View({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: require('./my-component.html')
 })
-export default class MyComponent {
-  private items: MyModel[] = [];
+export class MyComponent {
+  public items: MyModel[] = [];
   private subscription: Subscription;
 
   constructor(

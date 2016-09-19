@@ -133,6 +133,9 @@ export class MyComponent {
     private myService: MyService,
     private ref: ChangeDetectorRef
   ) {
+  }
+
+  private ngOnInit() {
     this.subscription = this.myService.items$.subscribe((items: MyModel[]) => {
       this.items = items;
       this.ref.markForCheck();

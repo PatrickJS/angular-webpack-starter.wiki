@@ -123,7 +123,7 @@ import { MyService } from './services/my-service';
   selector: 'my-component',
   providers: [MyService],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: require('./my-component.html')
+  template: require('./my-component.template.html')
 })
 export class MyComponent {
   public items: MyModel[] = [];

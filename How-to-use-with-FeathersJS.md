@@ -2,7 +2,7 @@
 
 ```javascript
 // common/services/api.ts
-import { Injectable } from 'angular2/core';
+import { Injectable } from '@angular/core';
 
 @Injectable()
 export class APIService {
@@ -19,7 +19,7 @@ Then we create the actual service which connects to the FeathersJS backend and e
 
 ```javascript
 // my-module/services/my-service.ts
-import { Injectable } from 'angular2/core';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { MyModel } from '../models/my-model';
@@ -112,7 +112,7 @@ Now, our Angular service is ready. To use the `Observable` it exposes in an Angu
 ```javascript
 // my-module/components/my-component.ts
 
-import { ChangeDetectorRef, ChangeDetectionStrategy, Component } from 'angular2/core';
+import { ChangeDetectorRef, ChangeDetectionStrategy, Component } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 import { MyModel } from './models/my-model';

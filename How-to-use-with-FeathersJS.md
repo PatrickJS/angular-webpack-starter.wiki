@@ -133,7 +133,7 @@ export class MyComponent {
     private myService: MyService,
     private ref: ChangeDetectorRef
   ) {
-    this.subscription = this.myService.items$.subscribe((items) => {
+    this.subscription = this.myService.items$.subscribe((items: MyModel[]) => {
       this.items = items;
       this.ref.markForCheck();
     });

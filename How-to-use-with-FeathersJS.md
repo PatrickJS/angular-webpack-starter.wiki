@@ -54,7 +54,7 @@ export class MyService extends APIService {
     this.dataStore = { items: [] };
   }
 
-  public find() {
+  public find(): void {
     this.feathersService.find((err, items: MyModel[]) => {
       if (err) return console.error(err);
 
@@ -75,7 +75,7 @@ export class MyService extends APIService {
     return foundIndex;
   }
 
-  private created(newItem: MyModel) {
+  private created(newItem: MyModel): void {
     const index = this.getIndex(newItem.id);
 
     if (index === -1) {
@@ -87,7 +87,7 @@ export class MyService extends APIService {
     this.itemsObserver.next(this.dataStore.items);
   }
 
-  private removed(removedItem) {
+  private removed(removedItem): void {
     const index = this.getIndex(removedItem.id);
 
     this.dataStore.checks.splice(index, 1);

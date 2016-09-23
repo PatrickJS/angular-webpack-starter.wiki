@@ -1,5 +1,5 @@
-`npm install jquery --save-dev`  
-`typings install dt~jquery --save --global`  
+`npm install jquery --save`  
+`nom install @types/jquery --save-dev`  
 
 
 

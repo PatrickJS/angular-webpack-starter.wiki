@@ -1,5 +1,5 @@
 `npm install jquery --save`  
-`nom install @types/jquery --save-dev`  
+`npm install @types/jquery --save-dev`  
 
 
 

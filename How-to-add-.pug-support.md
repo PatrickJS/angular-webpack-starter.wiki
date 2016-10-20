@@ -1,11 +1,13 @@
-`npm install --save-dev pug pug-html-loader`  
+Install `pug` and `pug-html-loader` packages.
+```npm install --save-dev pug pug-html-loader```
 
+Add `pug-html-loader` to `config/webpack.common.js`.
 ```js
 module.exports = {
   module: {
     loaders: [
       { 
-        test: /\.pug$/, 
+        test: /\.(pug|jade)$/, 
         loader: 'pug-html-loader' 
       }
     ]
@@ -13,9 +15,10 @@ module.exports = {
 }
 ```
 
+Use `.pug` template in component.
 ```ts
 @Component({
   selector: 'app',
-  template: require('./file.pug')
+  templateUrl: './app.template.pug'
 })
 ```

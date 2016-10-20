@@ -1,4 +1,5 @@
 Install `pug` and `pug-html-loader` packages.
+
 ```npm install --save-dev pug pug-html-loader```
 
 Add `pug-html-loader` to `config/webpack.common.js`.

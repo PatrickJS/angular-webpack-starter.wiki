@@ -23,3 +23,12 @@ module.exports = {
   }
 }
 ```
+
+Add next rows in `config/webpack.common.js` (after `modules` object).
+```js 
+postcss: function () {
+      return [
+        require('autoprefixer')
+      ];
+    },
+```

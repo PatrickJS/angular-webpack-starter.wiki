@@ -24,11 +24,19 @@ module.exports = {
 }
 ```
 
-Add next rows in `config/webpack.common.js` (after `modules` object).
-```js 
-postcss: function () {
-  return [
-    require('autoprefixer')
-  ];
-},
+Next make a file in the root of the project with the title `postcss.config.js` and add you postcss plugins as required.
+
+An example `postcss.config.js`
+```javascript
+module.exports =  {
+  plugins: [
+    require('postcss-smart-import')(),
+    require('postcss-cssnext')(),
+    require('postcss-apply')(),
+    require('postcss-responsive-type')()
+  ]
+};
+
 ```
+
+Learn more about the postcss-loader [here](https://github.com/postcss/postcss-loader)

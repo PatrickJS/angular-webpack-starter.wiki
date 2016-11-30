@@ -21,6 +21,10 @@ Rename `src/app/app.style.css` to `src/app/app.style.scss` and add the following
 @import "~bootstrap-sass/assets/stylesheets/bootstrap";
 ```
 
+You may have to set the font path before the import statement to `$icon-font-path: '~bootstrap-sass/assets/fonts/bootstrap/';`. See also:
+https://stackoverflow.com/questions/40526233/angular2-bootstrap-sass-compilation-error-using-angular-cli
+
+
 Change file `src/app/app.component.ts` to use `.scss` instead of `.css` file:
 ```ts
 ...

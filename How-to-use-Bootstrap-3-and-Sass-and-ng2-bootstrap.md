@@ -1,6 +1,6 @@
 Run
 ```bash
-npm install --save-dev sass-loader css-to-string-loader  resolve-url-loader file-loader url-loader node-sass
+npm install --save-dev sass-loader css-to-string-loader  resolve-url-loader file-loader url-loader node-sass css-loader@^0.25.0
 npm install --save bootstrap-sass ng2-bootstrap
 ```
 
@@ -8,15 +8,17 @@ npm install --save bootstrap-sass ng2-bootstrap
 Edit `config/webpack.common.js` by adding this code to the loaders section:
 
 ```javascript
-      {
-        test: /\.(sass|scss)$/,
-        loaders: ['css-to-string-loader', 'css-loader?sourceMap', 'resolve-url', 'sass-loader?sourceMap']
-      },
-      { test: /\.woff(2)?(\?v=[0-9]\.[0-9]\.[0-9])?$/, loader: "url?limit=10000&minetype=application/font-woff" },
-      { test: /\.(ttf|eot|svg)(\?v=[0-9]\.[0-9]\.[0-9])?$/, loader: "file" },
+       {
+             test: /\.scss$/,
+             loaders: ['raw-loader', 'sass-loader']
+    },
+    { 
+              test: /\.(woff2?|ttf|eot|svg)$/, 
+              loader: 'url?limit=10000' 
+    },
 ```
 
-Rename `src/app/app.style.css` to `src/app/app.style.scss` and add the following line to `src/app/app.styles.scss`:
+Rename `src/app/app.component.css` to `src/app/app.component.scss` and add the following line to `src/app/app.component.scss`:
 ```css
 @import "~bootstrap-sass/assets/stylesheets/bootstrap";
 ```
@@ -29,22 +31,26 @@ Change file `src/app/app.component.ts` to use `.scss` instead of `.css` file:
 ```ts
 ...
   styleUrls: [
-    './app.style.scss'
+    './app.component.scss'
   ],
 ...
 ```
 
-To use directives from `ng2-bootstrap` we can simply import them into a component, for example `home.component.ts`:
+To use directives from `ng2-bootstrap` we can simply import them into app.module.ts:
 ```ts
-import { AlertComponent, DATEPICKER_DIRECTIVES } from 'ng2-bootstrap/ng2-bootstrap';
+import { AlertModule, DatepickerModule } from 'ng2-bootstrap';
 ....
-directives: [
-  XLarge,
-  AlertComponent,
-  DATEPICKER_DIRECTIVES
+imports: [
+  ...,
+  AlertModule.forRoot(),
+  DatepickerModule.forRoot()
 ],
 ...
+```
+After that you can use the components everywhere in your application.
+Example for `src\app\home\home.component.ts`:
 
+```ts
 export class Home {
   // Set our default values
   localState = { value: '' };

@@ -29,6 +29,8 @@ const ProvidePlugin = require('webpack/lib/ProvidePlugin');
 ```
 
 ```typescript
+        plugins: [
+        
         // var ProvidePlugin = require('webpack/lib/ProvidePlugin');
         // require the plugin
         new ProvidePlugin({
@@ -39,7 +41,7 @@ const ProvidePlugin = require('webpack/lib/ProvidePlugin');
             "window.Tether": "tether"
         })
 ```
-9. Add to the **vendor.ts**:
+9. Add to the **vendor.browser.ts**:
 ```typescript
     import 'jquery';
     import 'bootstrap-loader';

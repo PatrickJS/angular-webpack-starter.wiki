@@ -42,8 +42,8 @@ import { AlertModule, DatepickerModule } from 'ng2-bootstrap';
 ....
 imports: [
   ...,
-  AlertModule.forRoot(),
-  DatepickerModule.forRoot()
+  AlertModule,
+  DatepickerModule
 ],
 ...
 ```

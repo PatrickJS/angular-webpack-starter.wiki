@@ -29,4 +29,6 @@ https://github.com/ghillert/angular2-webpack-starter-bootstrap)
 
 [Best Practices](https://github.com/AngularClass/angular2-webpack-starter/wiki/Best-Practices)
 
+[How DLL is integrated](https://github.com/AngularClass/angular2-webpack-starter/wiki/DLL-integration-to-speed-up-webpack-rebuilds)
+
 Need a How-To written? Open an issue https://github.com/AngularClass/angular2-webpack-starter/issues/new so I can include it

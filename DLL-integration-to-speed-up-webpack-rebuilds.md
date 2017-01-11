@@ -53,7 +53,7 @@ new DllBundlesPlugin({
   })
 ```
 
-The plugin use this config to fire up a new webpack instance and bundle the dll's.
+The plugin uses this configuration to fire up a new webpack instance and bundle the dll's.
 
 This is usually the same as your current configuration without plugins.
 

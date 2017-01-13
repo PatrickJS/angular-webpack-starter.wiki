@@ -1,4 +1,4 @@
-It is good practice to keep app`s config out of our source code. Some motivation can be found in the [12 Factor App](http://12factor.net/config)
+It is good practice to keep app's config out of our source code. Some motivation can be found in the [12 Factor App](http://12factor.net/config)
 
 Since we have webpack config files, why not use them to set our app`s config parameters that will be used in our Angular2 code as well?
 

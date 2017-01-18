@@ -38,7 +38,7 @@ Resources:
 2) [Code examples](https://github.com/angular/material2/tree/master/src/demo-app)
 
 
-## b) Add sass support  
+## b) Add sass support  (Note: the last versión already have support for sass, so you can skip the Step 1, 2. And for the step 4 add that sass code to styles/styles.scss main file.)
 
 - Step 1
 

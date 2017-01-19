@@ -3,7 +3,7 @@
 3. `npm install jquery --save`
 4. `npm install bootstrap@4.0.0-alpha.2 --save`
 5. `npm install tether --save`
-6. Add this [.bootstraprc](https://github.com/shakacode/bootstrap-loader/blob/v1.0.8/.bootstraprc-4-default) to your project (to the root)
+6. Add this [.bootstraprc](https://github.com/shakacode/bootstrap-loader/blob/master/.bootstraprc-4-default) to your project (to the root)
 6. Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
 ```typescript
     const autoprefixer = require('autoprefixer');
@@ -38,7 +38,18 @@ const ProvidePlugin = require('webpack/lib/ProvidePlugin');
             $: 'jquery',
             jquery: 'jquery',
             "Tether": 'tether',
-            "window.Tether": "tether"
+            "window.Tether": "tether",
+        Tooltip: "exports?Tooltip!bootstrap/js/dist/tooltip",
+        Alert: "exports?Alert!bootstrap/js/dist/alert",
+        Button: "exports?Button!bootstrap/js/dist/button",
+        Carousel: "exports?Carousel!bootstrap/js/dist/carousel",
+        Collapse: "exports?Collapse!bootstrap/js/dist/collapse",
+        Dropdown: "exports?Dropdown!bootstrap/js/dist/dropdown",
+        Modal: "exports?Modal!bootstrap/js/dist/modal",
+        Popover: "exports?Popover!bootstrap/js/dist/popover",
+        Scrollspy: "exports?Scrollspy!bootstrap/js/dist/scrollspy",
+        Tab: "exports?Tab!bootstrap/js/dist/tab",
+        Util: "exports?Util!bootstrap/js/dist/util"
         })
 ```
 9. Add to the **vendor.browser.ts**:

@@ -80,7 +80,7 @@ Replace in the component decorator declaration the **.css** files for **.scss**
 
 - Step 4 
 
-Create the file **app.compoent.scss** file add the next code:
+Create the file **app.component.scss** file add the next code:
 
  
 ```sass

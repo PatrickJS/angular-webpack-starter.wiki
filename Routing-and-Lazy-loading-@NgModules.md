@@ -51,7 +51,7 @@ The benefits of using `@NgModule` are:
 
 When both sync, there is no performance cost between `children` and `loadChildren`.
 
-
+Remember, it is a recommendation not a rule so common sense most apply. In any case, reverting from one scenario to the other is straight forward.
 
 ## Lazy loading
 First, let's understand what does it mean to lazy load a `@NgModule`.

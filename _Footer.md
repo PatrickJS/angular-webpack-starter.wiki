@@ -1,4 +1,4 @@
-enjoy — **AngularClass**
+Enjoy — **AngularClass**
 
 <br><br>
 

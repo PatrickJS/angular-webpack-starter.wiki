@@ -14,9 +14,12 @@ Edit `config/webpack.common.js` by adding this code to the loaders section:
     },
     { 
               test: /\.(woff2?|ttf|eot|svg)$/, 
-              loader: 'url?limit=10000' 
+              loader: 'url-loader?limit=10000' 
     },
 ```
+
+_On version 5.2.0 there's already a `scss` loader, so you just need to add the fonts loader right below it._
+
 
 Rename `src/app/app.component.css` to `src/app/app.component.scss` and add the following line to `src/app/app.component.scss`:
 ```css

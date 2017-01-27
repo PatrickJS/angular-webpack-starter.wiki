@@ -2,11 +2,11 @@
 ```js
 module.exports = {
   module: {
-    loaders: [
-      {
-        test: /\.styl$/,
-        loaders: ['css-to-string', 'css?sourceMap', 'resolve-url', 'stylus']
-      },
+    rules: [
+        {
+           test:/\.styl$/,
+           use: ['to-string-loader', 'css-loader', 'stylus-loader'],           
+        },
     ]
   }
 }

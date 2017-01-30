@@ -91,8 +91,8 @@ entry: {
 Bootstrap 4 dropped support for glyphicons, so you want to include your own icon font.
 
 ### font-awesome
-* npm install --save font-awesome
-* npm install --save-dev font-awesome-sass-loader
+* `npm install --save font-awesome`
+* `npm install --save-dev font-awesome-sass-loader`
 * Create a a file `config/font-awesome.config.js` with the following contents:
 ```javascript
 module.exports = {

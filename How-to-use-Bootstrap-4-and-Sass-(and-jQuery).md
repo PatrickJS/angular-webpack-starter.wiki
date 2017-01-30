@@ -1,26 +1,52 @@
-1. `npm install css-loader node-sass resolve-url-loader sass-loader style-loader url-loader --save-dev`
-2. `npm install bootstrap-loader@1.0.8 --save`
+1. `npm install --save-dev css-loader node-sass resolve-url-loader sass-loader style-loader url-loader`
+2. `npm install bootstrap-loader@2.0.0-beta.20 --save-dev`
 3. `npm install jquery --save`
-4. `npm install bootstrap@4.0.0-alpha.2 --save`
-5. `npm install tether --save`
-6. Add this [.bootstraprc](https://github.com/shakacode/bootstrap-loader/blob/master/.bootstraprc-4-default) to your project (to the root)
+4. `npm install bootstrap@4.0.0-alpha.6 --save`
+6. Add this [.bootstraprc](https://gist.github.com/sebastianhaas/81667032d4fab9fa52e5dd46621f9bc6) to your project (to the root) and name it `.bootstraprc`. It's an update of [the orginal](https://github.com/shakacode/bootstrap-loader/blob/master/.bootstraprc-4-default) file due to [changes in the latest bootstrap alpha](https://github.com/shakacode/bootstrap-loader/issues/235).
 6. Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
-```typescript
+```javascript
     const autoprefixer = require('autoprefixer');
 
     postcss: [autoprefixer],  // this is inside module.exports object
 ```
 7. Add loaders to **webpack.common.js**:
-```typescript
-        { test: /\.scss$/, loaders: ['style', 'css', 'postcss', 'sass'] },
-        { test: /\.(woff2?|ttf|eot|svg)$/, loader: 'url?limit=10000' },
-        // Bootstrap 4
-        { test: /bootstrap\/dist\/js\/umd\//, loader: 'imports?jQuery=jquery' }
+```javascript
+/*
+ * Sass loader (required for Bootstrap 4)
+ */
+{
+  test: /\.css$/,
+  use: ['raw-loader']
+},
 
+{
+  test: /\.scss$/,
+  use: ['raw-loader', 'sass-loader']
+},
+
+/*
+ * Bootstrap 4 loader
+ */
+{
+  test: /bootstrap\/dist\/js\/umd\//,
+  use: 'imports-loader?jQuery=jquery'
+},
+
+/*
+ * Font loaders, required for font-awesome-sass-loader and bootstrap-loader
+ */
+{
+  test: /\.woff(2)?(\?v=[0-9]\.[0-9]\.[0-9])?$/,
+  loader: "url-loader?limit=10000&mimetype=application/font-woff"
+},
+{
+  test: /\.(ttf|eot|svg)(\?v=[0-9]\.[0-9]\.[0-9])?$/,
+  loader: "file-loader"
+},
 ```
-8. Add jQuery plugin to **webpack.common.js** (to plugins array):
+8. Setup webpack provides required for Bootstrap 4 in `webpack.common.js` (to plugins array):
 At the top with the others 
-```typescript
+```javascript
 /*
  * Webpack Plugins
  */
@@ -28,177 +54,35 @@ At the top with the others
 const ProvidePlugin = require('webpack/lib/ProvidePlugin'); 
 ```
 
-```typescript
-        plugins: [
+```javascript
+// plugins: [
         
-        // var ProvidePlugin = require('webpack/lib/ProvidePlugin');
-        // require the plugin
-        new ProvidePlugin({
-            jQuery: 'jquery',
-            $: 'jquery',
-            jquery: 'jquery',
-            "Tether": 'tether',
-            "window.Tether": "tether",
-        })
+new webpack.ProvidePlugin({
+  $: "jquery",
+  jQuery: "jquery",
+  "window.jQuery": "jquery",
+  Tether: "tether",
+  "window.Tether": "tether",
+  Tooltip: "exports-loader?Tooltip!bootstrap/js/dist/tooltip",
+  Alert: "exports-loader?Alert!bootstrap/js/dist/alert",
+  Button: "exports-loader?Button!bootstrap/js/dist/button",
+  Carousel: "exports-loader?Carousel!bootstrap/js/dist/carousel",
+  Collapse: "exports-loader?Collapse!bootstrap/js/dist/collapse",
+  Dropdown: "exports-loader?Dropdown!bootstrap/js/dist/dropdown",
+  Modal: "exports-loader?Modal!bootstrap/js/dist/modal",
+  Popover: "exports-loader?Popover!bootstrap/js/dist/popover",
+  Scrollspy: "exports-loader?Scrollspy!bootstrap/js/dist/scrollspy",
+  Tab: "exports-loader?Tab!bootstrap/js/dist/tab",
+  Util: "exports-loader?Util!bootstrap/js/dist/util"
+}),
 ```
-9. Add to the **vendor.browser.ts**:
-```typescript
-    import 'jquery';
-    import 'bootstrap-loader';
+9. Add to the entry section in `webpack.common.js`:
+```javascript
+entry: {
+  'polyfills': './client/polyfills.browser.ts',
+  'twbs':      'bootstrap-loader',
+  'main':      AOT ? './client/main.browser.aot.ts' :
+               './client/main.browser.ts'
+},
 ```
-10. Add some Bootstrap markup to your home.html to see that it works
-
-Resulting webpack.config.js (make same changes to webpack.prod.config.js for production build):
-```typescript
-// @AngularClass
-
-/*
- * Helper: root(), and rootDir() are defined at the bottom
- */
-var path = require('path');
-// Webpack Plugins
-var ProvidePlugin = require('webpack/lib/ProvidePlugin');
-var DefinePlugin = require('webpack/lib/DefinePlugin');
-var CommonsChunkPlugin = require('webpack/lib/optimize/CommonsChunkPlugin');
-var CopyWebpackPlugin = require('copy-webpack-plugin');
-var HtmlWebpackPlugin = require('html-webpack-plugin');
-var ENV = process.env.ENV = process.env.NODE_ENV = 'development';
-const autoprefixer = require('autoprefixer');
-
-var metadata = {
-    title: 'Angular2 Webpack Starter',
-    baseUrl: '/',
-    host: 'localhost',
-    port: 3000,
-    ENV: ENV
-};
-/*
- * Config
- */
-module.exports = {
-    // static data for index.html
-    metadata: metadata,
-    // for faster builds use 'eval'
-    devtool: 'source-map',
-    debug: true,
-
-    entry: {
-        'polyfills': './src/polyfills.ts',
-        'main': './src/main.ts' // our angular app
-    },
-
-    // Config for our build files
-    output: {
-        path: root('dist'),
-        filename: '[name].bundle.js',
-        sourceMapFilename: '[name].map',
-        chunkFilename: '[id].chunk.js'
-    },
-
-    resolve: {
-        // ensure loader extensions match
-        extensions: ['', '.ts', '.js', '.json', '.css', '.scss', '.html'] // <-- include .scss
-    },
-
-    module: {
-        preLoaders: [{ test: /\.ts$/, loader: 'tslint-loader', exclude: [/node_modules/] }],
-        loaders: [
-            // Support for .ts files.
-            {
-                test: /\.ts$/,
-                loader: 'ts-loader',
-                exclude: [/\.(spec|e2e)\.ts$/]
-            },
-
-            // Support for *.json files.
-            { test: /\.json$/, loader: 'json-loader' },
-
-            // Support for CSS as raw text
-            { test: /\.css$/, loader: 'raw-loader' },
-
-            // support for .html as raw text
-            { test: /\.html$/, loader: 'raw-loader', exclude: [ root('src/index.html') ] },
-
-            // if you add a loader include the resolve file extension above
-
-            { test: /\.scss$/, loaders: ['style', 'css', 'postcss', 'sass'] },
-
-            { test: /\.(woff2?|ttf|eot|svg)$/, loader: 'url?limit=10000' },
-
-            // Bootstrap 4
-            { test: /bootstrap\/dist\/js\/umd\//, loader: 'imports?jQuery=jquery' }
-        ]
-    },
-
-    // sassResources: path.resolve(__dirname, "./node_modules/bootstrap/scss"),
-
-    postcss: [autoprefixer], // <--- postcss
-
-    plugins: [
-        new CommonsChunkPlugin({ name: 'vendor', filename: 'vendor.bundle.js', minChunks: Infinity }),
-        // static assets
-        new CopyWebpackPlugin([{ from: 'src/assets', to: 'assets' }]),
-        // generating html
-        new HtmlWebpackPlugin({ template: 'src/index.html' }),
-        // replace
-        new DefinePlugin({
-            'process.env': {
-                'ENV': JSON.stringify(metadata.ENV),
-                'NODE_ENV': JSON.stringify(metadata.ENV)
-            }
-        }),
-        // jQuery, Tether
-        new ProvidePlugin({
-            jQuery: 'jquery',
-            $: 'jquery',
-            jquery: 'jquery',
-            "Tether": 'tether',
-            "window.Tether": "tether"
-        })
-    ],
-
-    // Other module loader config
-    tslint: {
-        emitErrors: false,
-        failOnHint: false
-    },
-    // our Webpack Development Server config
-    devServer: {
-        port: metadata.port,
-        host: metadata.host,
-        historyApiFallback: true,
-        watchOptions: { aggregateTimeout: 300, poll: 1000 }
-    },
-    // we need this due to problems with es6-shim
-    node: { global: 'window', progress: false, crypto: 'empty', module: false, clearImmediate: false, setImmediate: false }
-};
-
-// Helper functions
-
-function root(args) {
-    args = Array.prototype.slice.call(arguments, 0);
-    return path.join.apply(path, [__dirname].concat(args));
-}
-
-function rootNode(args) {
-    args = Array.prototype.slice.call(arguments, 0);
-    return root.apply(path, ['node_modules'].concat(args));
-}
-
-```
-
-If you want to change Bootstrap's sass variable and use in your project, do the following:
-* webpack config:
-```
-{ test: /.scss$/, loaders: ['raw-loader','sass-loader'] },
-```
-
-* component:
-```
- styles: [require('./component.scss')],
-```
-
-* .bootstraprc file:
-```
-preBootstrapCustomizations: ./path/to/your/custom/variables.scss
-```
+10. Add some Bootstrap markup to your `index.html` to see that it works.

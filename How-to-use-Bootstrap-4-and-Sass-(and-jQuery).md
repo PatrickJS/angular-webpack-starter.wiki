@@ -1,15 +1,15 @@
-1. `npm install --save-dev css-loader node-sass resolve-url-loader sass-loader style-loader url-loader`
-2. `npm install bootstrap-loader@2.0.0-beta.20 --save-dev`
-3. `npm install jquery --save`
-4. `npm install bootstrap@4.0.0-alpha.6 --save`
-6. Add this [.bootstraprc](https://gist.github.com/sebastianhaas/81667032d4fab9fa52e5dd46621f9bc6) to your project (to the root) and name it `.bootstraprc`. It's an update of [the orginal](https://github.com/shakacode/bootstrap-loader/blob/master/.bootstraprc-4-default) file due to [changes in the latest bootstrap alpha](https://github.com/shakacode/bootstrap-loader/issues/235).
-6. Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
+* `npm install --save-dev css-loader node-sass resolve-url-loader sass-loader style-loader url-loader`
+* `npm install bootstrap-loader@2.0.0-beta.20 --save-dev`
+* `npm install jquery --save`
+* `npm install bootstrap@4.0.0-alpha.6 --save`
+* Add this [.bootstraprc](https://gist.github.com/sebastianhaas/81667032d4fab9fa52e5dd46621f9bc6) to your project (to the root) and name it `.bootstraprc`. It's an update of [the orginal](https://github.com/shakacode/bootstrap-loader/blob/master/.bootstraprc-4-default) file due to [changes in the latest bootstrap alpha](https://github.com/shakacode/bootstrap-loader/issues/235).
+* Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
 ```javascript
     const autoprefixer = require('autoprefixer');
 
     postcss: [autoprefixer],  // this is inside module.exports object
 ```
-7. Add loaders to **webpack.common.js**:
+* Add loaders to **webpack.common.js**:
 ```javascript
 /*
  * Sass loader (required for Bootstrap 4)
@@ -44,7 +44,7 @@
   loader: "file-loader"
 },
 ```
-8. Setup webpack provides required for Bootstrap 4 in `webpack.common.js` (to plugins array):
+* Setup webpack provides required for Bootstrap 4 in `webpack.common.js` (to plugins array):
 At the top with the others 
 ```javascript
 /*
@@ -76,7 +76,7 @@ new webpack.ProvidePlugin({
   Util: "exports-loader?Util!bootstrap/js/dist/util"
 }),
 ```
-9. Add to the entry section in `webpack.common.js`:
+* Add to the entry section in `webpack.common.js`:
 ```javascript
 entry: {
   'polyfills': './client/polyfills.browser.ts',
@@ -85,4 +85,4 @@ entry: {
                './client/main.browser.ts'
 },
 ```
-10. Add some Bootstrap markup to your `index.html` to see that it works.
+* Add some Bootstrap markup to your `index.html` to see that it works.

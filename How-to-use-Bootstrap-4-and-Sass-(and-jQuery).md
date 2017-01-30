@@ -86,3 +86,36 @@ entry: {
 },
 ```
 * Add some Bootstrap markup to your `index.html` to see that it works.
+
+## Icon fonts
+Bootstrap 4 dropped support for glyphicons, so you want to include your own icon font.
+
+### font-awesome
+* npm install --save font-awesome
+* npm install --save-dev font-awesome-sass-loader
+* Create a a file `config/font-awesome.config.js` with the following contents:
+```javascript
+module.exports = {
+  // fontAwesomeCustomizations: "./_font-awesome.config.scss",
+
+  styles: {
+    "mixins": true,
+
+    "core": true,
+    "icons": true,
+
+    "larger": true,
+    "path": true,
+  }
+};
+```
+* Update your entry config in `webpack.common.js`:
+```javascript
+entry: {
+  'polyfills': './client/polyfills.browser.ts',
+  'twbs':      'bootstrap-loader',
+  'fa':        'font-awesome-sass-loader!./config/font-awesome.config.js',
+  'main':      AOT ? './client/main.browser.aot.ts' :
+               './client/main.browser.ts'
+},
+```

@@ -86,6 +86,18 @@ entry: {
 },
 ```
 * Add some Bootstrap markup to your `index.html` to see that it works.
+* If compilation fails due to some TypeError originating from the sass-loader, try setting the context in `webpack.dev.js` and `webpack.prod.js` as follows:
+```javascript
+new LoaderOptionsPlugin({
+minimize: true,
+debug: false,
+options: {
+  // Required
+  context: helpers.root('client'),
+  output: {
+    path: helpers.root('dist')
+  }
+```
 
 ## Icon fonts
 Bootstrap 4 dropped support for glyphicons, so you want to include your own icon font.

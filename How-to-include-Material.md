@@ -88,21 +88,25 @@ Create the file **app.component.scss** file add the next code:
 
 // NOTE: Theming is currently experimental and not yet publically released!
 
-@include md-core();
+@import '~@angular/material/core/theming/all-theme';
 
-$primary: md-palette($md-deep-purple);
-$accent:  md-palette($md-amber, A200, A100, A400);
+// NOTE: Theming is currently experimental and not yet publically released!
 
-$theme: md-light-theme($primary, $accent);
+@include mat-core();
+
+$primary: mat-palette($mat-deep-purple);
+$accent:  mat-palette($mat-amber, A200, A100, A400);
+
+$theme: mat-light-theme($primary, $accent);
 
 @include angular-material-theme($theme);
 
 .m2app-dark {
-  $dark-primary: md-palette($md-pink, 700, 500, 900);
-  $dark-accent:  md-palette($md-blue-grey, A200, A100, A400);
-  $dark-warn:    md-palette($md-deep-orange);
+  $dark-primary: mat-palette($mat-pink, 700, 500, 900);
+  $dark-accent:  mat-palette($mat-blue-grey, A200, A100, A400);
+  $dark-warn:    mat-palette($mat-deep-orange);
 
-  $dark-theme: md-dark-theme($dark-primary, $dark-accent, $dark-warn);
+  $dark-theme: mat-dark-theme($dark-primary, $dark-accent, $dark-warn);
 
   @include angular-material-theme($dark-theme);
 }
@@ -117,10 +121,10 @@ body {
     -moz-osx-font-smoothing: grayscale;
   }
 
-  md-sidenav {
+  mat-sidenav {
     min-width: 15%;
 
-    [md-button] {
+    [mat-button] {
       width: 100%;
       position: relative;
       bottom: 0;
@@ -132,8 +136,8 @@ body {
     padding: 32px;
   }
 
-  md-toolbar {
-    md-icon {
+  mat-toolbar {
+    mat-icon {
       cursor: pointer;
     }
 

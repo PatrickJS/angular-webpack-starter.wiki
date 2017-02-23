@@ -30,7 +30,7 @@ You may have to set the font path before the import statement to `$icon-font-pat
 https://stackoverflow.com/questions/40526233/angular2-bootstrap-sass-compilation-error-using-angular-cli
 
 
-Change file `src/app/app.component.ts` to use `.scss` instead of `.css` file:
+Change file `src/app/app.component.css` to use `.scss` instead of `.css` file:
 ```ts
 ...
   styleUrls: [

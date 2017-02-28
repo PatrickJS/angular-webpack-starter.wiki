@@ -61,7 +61,7 @@ export class Home {
 ...
 ```
 
-In `home.template.html` we add:
+In `home.component.html` we add:
 ```html
 <alert type="info">Hello from ng2-bootstrap  {{ date.toDateString() }}</alert>
 <div style="display:inline-block; min-height:290px;">

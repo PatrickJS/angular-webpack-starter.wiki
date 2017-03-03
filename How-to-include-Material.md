@@ -27,7 +27,7 @@ import 'hammerjs';
 
 ```javascript
   imports: [ 
-    MaterialModule.forRoot()
+    MaterialModule
   ],
 ```
 

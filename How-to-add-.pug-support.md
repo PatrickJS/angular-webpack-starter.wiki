@@ -16,6 +16,20 @@ module.exports = {
 }
 ```
 
+For WebPack 2.x and `pug-html-loader` in version `^1.1.1` use this syntax:
+```js
+module.exports = {
+  module: {
+    rules: [
+      { 
+        test: /\.(pug|jade)$/, 
+        use: ['raw-loader', 'pug-html-loader'] 
+      }
+    ]
+  }
+}
+```
+
 Use `.pug` template in component.
 ```ts
 @Component({

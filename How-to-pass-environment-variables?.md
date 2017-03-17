@@ -8,7 +8,7 @@ Two main webpack config files can be used for this goal:
 * angular2-webpack-starter/config/webpack.dev.js
 
 
-In those files the  is a section Webpack Constants that can be used to declare the env`s constants. In this example we will declare process.env.API_URL (and the short form API_URL) to be used inside ou Angular2 app code. To follow the convention in place, we will add this cons declaration to METADATA as well.
+In those files there is a section Webpack Constants that can be used to declare the env`s constants. In this example we will declare process.env.API_URL (and the short form API_URL) to be used inside our Angular2 app code. To follow the convention in place, we will add this cons declaration to METADATA as well.
 
 Thus our webpack.dev.js will look like:
 

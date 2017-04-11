@@ -2,7 +2,7 @@ Install `postcss-loader` package.
 
 ```npm install --save-dev postcss-loader```
 
-Add `postcss-loader` to each stylesheet file format using in your project `config/webpack.common.js`. It will look like this:
+Add `postcss-loader` to each stylesheet file format using in your project `config/webpack.common.js` (you should change it in `config/webpack.dev.js`, `config/webpack.prod.js` and in `config/webpack.test.js` as well). It will look like this:
 ```js
 module.exports = {
   module: {

@@ -84,7 +84,7 @@ Create the file **app.component.scss** file add the next code:
 
  
 ```sass
-@import '~@angular/material/core/theming/all-theme';
+@import '~@angular/material/_theming';
 
 // NOTE: Theming is currently experimental and not yet publicly released!
 

@@ -19,7 +19,7 @@ For versions < 5.2.0, you might need to edit `config/webpack.common.js` by addin
 #### c. Edit app.component.css
 Rename `src/app/app.component.css` to `src/app/app.component.scss` and add the following lines to `src/app/app.component.scss`:
 ```css
-$bootstrap-sass-asset-helper: true;
+$icon-font-path: '~bootstrap-sass/assets/fonts/bootstrap/';
 @import "~bootstrap-sass/assets/stylesheets/bootstrap";
 ```
 

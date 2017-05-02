@@ -2,7 +2,6 @@
 * `npm install bootstrap-loader@2.0.0-beta.20 --save-dev`
 * `npm install jquery --save`
 * `npm install bootstrap@4.0.0-alpha.6 --save`
-* Add this [.bootstraprc](https://gist.github.com/sebastianhaas/81667032d4fab9fa52e5dd46621f9bc6) to your project (to the root) and name it `.bootstraprc`. It's an update of [the orginal](https://github.com/shakacode/bootstrap-loader/blob/master/.bootstraprc-4-default) file due to [changes in the latest bootstrap alpha](https://github.com/shakacode/bootstrap-loader/issues/235).
 * Added autoprefixer to **webpack.config.js** (to use with postcss - optional):
 ```javascript
     const autoprefixer = require('autoprefixer');

@@ -60,7 +60,7 @@ The term `lazy loaded` is not a guarantee for asynchrony nor for bundle splittin
 
 To lazy load a module we point to it using a path that webpack can resolve into a module, we also add the name of the `@NgModule` class that is exported from that module.
 
-We can use any path that weebpack knows how to resolve, this is the same path we use with **import** statements.  
+We can use any path that webpack knows how to resolve, this is the same path we use with **import** statements.  
 ```
 import {  } from 'my-package';
 import {  } from '../../path/to/module';

@@ -143,8 +143,7 @@ if you're use `yarn`
 follow this
 ```
 (if you have .yarnclean file ) Remove the .yarnclean file
-yarn remove bootstrap-sass
-yarn add bootstrap-sass
-See this comment : twbs/bootstrap-sass#1097 (comment)
+$ yarn remove bootstrap-sass
+$ yarn add bootstrap-sass
 ```
 original answer : https://github.com/shakacode/bootstrap-loader/issues/279

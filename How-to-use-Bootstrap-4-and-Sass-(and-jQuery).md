@@ -130,3 +130,21 @@ entry: {
                './client/main.browser.ts'
 },
 ```
+
+# Tips
+
+you got the error like this?
+```
+Could not find bootstrap version: '3'. Did you install it?
+```
+
+if you're use `yarn`
+
+follow this
+```
+(if you have .yarnclean file ) Remove the .yarnclean file
+yarn remove bootstrap-sass
+yarn add bootstrap-sass
+See this comment : twbs/bootstrap-sass#1097 (comment)
+```
+original answer : https://github.com/shakacode/bootstrap-loader/issues/279

@@ -76,7 +76,7 @@ For more information about the `ng-router-loader` [click here](https://shlomiass
 
 
 ## More about lazy loading (optional)
-Asynchrony or bundle splitting is not the responsibility of `@angular/router`, it is and implementation detail.  
+Asynchrony or bundle splitting is not the responsibility of `@angular/router`, it is an implementation detail.  
 We achieved it by implementing it in the `loadChildren` expression which can be a literal string or a function.
 
 `@angulr/core` comes with it's on runtime loader for `@NgModule`s, it is an async loader that expects a file on the server.  

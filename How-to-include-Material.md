@@ -5,7 +5,7 @@
 
 - Step 1
 
-`npm install --save @angular/material material hammerjs`
+`npm install --save @angular/material @angular/cdk material hammerjs`
 
 - Step 2
 

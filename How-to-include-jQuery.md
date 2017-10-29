@@ -2,7 +2,7 @@
 `npm install @types/jquery --save-dev`  
 
 
-
+Add this to webpack.common.js
 ```es6
   plugins: [
     new webpack.ProvidePlugin({
@@ -11,6 +11,12 @@
       jquery: 'jquery'
     })
   ]
+```
+Add this type to tsconfig.json
+```json
+   "types": [
+      "jquery"
+    ]
 ```
 
 ***

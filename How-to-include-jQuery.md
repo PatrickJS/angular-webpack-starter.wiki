@@ -18,6 +18,10 @@ Add this type to tsconfig.json
       "jquery"
     ]
 ```
+Add this line to main.browser.ts
+```
+import $ from 'jquery'
+```
 
 ***
 

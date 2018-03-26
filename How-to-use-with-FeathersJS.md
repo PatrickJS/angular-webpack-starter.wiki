@@ -1,1 +1,1 @@
-To use any Angular2 app with FeathersJS and RxJS observables, please check out this tutorial: [Angular2 and FeathersJS](https://berndsgn.ch/angular2-and-feathersjs/)
+To use any Angular2 app with FeathersJS and RxJS observables, please check out this tutorial: [Angular2 and FeathersJS](https://berndsgn.ch/posts/observables-with-angular-and-feathersjs/)
